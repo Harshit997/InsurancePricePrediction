@@ -1,81 +1,123 @@
 # 💰 Insurance Price Prediction
 
-A Machine Learning project that predicts individual medical insurance charges based on personal and lifestyle factors such as age, BMI, smoking habits, and region. This project demonstrates regression modeling, data analysis, and real-world cost prediction.
+A Machine Learning regression project that predicts medical insurance charges based on demographic and health-related factors. The project includes data visualization, preprocessing, and model training using Linear Regression.
 
 ---
 
 ## 📌 Problem Statement
 
-The objective is to build a regression model that can estimate medical insurance costs for individuals based on their demographic and health-related attributes.
+The objective is to build a regression model that estimates insurance charges (`charges`) based on:
 
-This type of model can be useful for:
-
-* Insurance companies for pricing policies
-* Individuals to estimate expected insurance costs
-* Risk assessment and financial planning
+* age
+* sex
+* BMI
+* number of children
+* smoker status
+* region
 
 ---
 
 ## 📂 Dataset
 
 * Dataset: Medical Insurance Dataset
-* Features include:
+* Target variable: `charges`
 
-  * Age
-  * Sex
-  * BMI
-  * Number of children
-  * Smoker status
-  * Region
-  * Charges (target variable)
+### Features:
 
----
-
-## ⚙️ Workflow
-
-### 1. Data Preprocessing
-
-* Handled categorical variables using encoding techniques
-* Checked for missing values and data consistency
-* Separated features (X) and target variable (y)
-* Split dataset into training and testing sets
+* age
+* sex
+* bmi
+* children
+* smoker
+* region
 
 ---
 
-### 2. Feature Handling
+## 🔍 Exploratory Data Analysis (EDA)
 
-* Managed both numerical and categorical features
-* Applied scaling where required
-* Prepared data for regression models
+Performed visual analysis to understand relationships between features and insurance charges:
+
+* Distribution of charges using histogram
+* Count plots for:
+
+  * sex
+  * smoker
+  * region
+* Scatter plots:
+
+  * age vs charges
+  * BMI vs charges
+* Box plots:
+
+  * smoker vs charges
+  * region vs charges
+
+These visualizations helped identify patterns such as higher charges for smokers and increasing cost trends with age.
 
 ---
 
-### 3. Model Training
+## ⚙️ Data Preprocessing
 
-Multiple regression models were trained and compared:
+### 1. Feature Separation
+
+* `X` → input features
+* `y` → target (`charges`)
+
+---
+
+### 2. Encoding
+
+* Applied **One-Hot Encoding** using `pd.get_dummies()`
+* Categorical features encoded:
+
+  * sex
+  * smoker
+  * region
+
+---
+
+### 3. Train-Test Split
+
+* 80% training
+* 20% testing
+* `random_state = 42`
+
+---
+
+### 4. Feature Scaling
+
+* Applied `StandardScaler` on numerical features:
+
+  * age
+  * bmi
+  * children
+
+---
+
+## 🤖 Model Training
+
+### Model Used:
 
 * Linear Regression
-* K-Nearest Neighbors Regressor
-* Decision Tree Regressor
-* Other baseline regression models
+
+The model was trained on scaled data and used to predict insurance charges.
 
 ---
 
-### 4. Evaluation Metrics
+## 📊 Model Evaluation
 
-Models were evaluated using:
+### Metrics Used:
 
-* Mean Absolute Error (MAE)
-* Mean Squared Error (MSE)
 * R² Score
 
-These metrics help measure prediction accuracy and error magnitude.
+The model performance was evaluated based on how well it explains the variance in insurance charges.
 
 ---
 
-## 📊 Results
+## 📈 Results
 
-The models were able to capture key relationships between lifestyle factors and insurance costs. Linear models provided strong baseline performance, while more complex models helped capture non-linear relationships.
+* The model captures key relationships between features and insurance costs
+* Smoking status and age show strong influence on predicted charges
 
 ---
 
@@ -83,57 +125,42 @@ The models were able to capture key relationships between lifestyle factors and 
 
 * Python
 * Pandas, NumPy
-* Scikit-learn
 * Matplotlib, Seaborn
-* Jupyter Notebook
+* Scikit-learn
 
 ---
 
 ## 📁 Project Structure
 
-```id="x2h7ps"
-├── model.ipynb        # Data preprocessing, training, and evaluation
-├── dataset.csv        # Insurance dataset
-├── README.md          # Project documentation
+```id="kq7r9m"
+model.ipynb      # EDA, preprocessing, and model training
+README.md        # Documentation
 ```
 
 ---
 
 ## 🚀 Key Learnings
 
-* Applying regression models to real-world financial data
-* Handling categorical and numerical features together
-* Understanding the impact of lifestyle factors on insurance costs
-* Evaluating regression models using multiple metrics
+* Understanding the impact of lifestyle factors on insurance pricing
+* Applying one-hot encoding for categorical features
+* Using linear regression for cost prediction
+* Performing EDA to extract meaningful insights
 
 ---
 
 ## ⚠️ Limitations
 
-* Limited feature engineering applied
-* No hyperparameter tuning performed
-* No cross-validation for robust evaluation
+* Only linear regression model used
+* Limited evaluation metrics (only R²)
+* No cross-validation or hyperparameter tuning
 
 ---
 
 ## 🔮 Future Improvements
 
-* Add feature engineering (e.g., interaction between BMI and smoking)
-* Perform hyperparameter tuning (GridSearchCV / RandomizedSearchCV)
+* Add additional evaluation metrics (MAE, RMSE)
+* Try advanced regression models (Random Forest, Gradient Boosting)
+* Perform feature engineering
 * Use cross-validation for better generalization
-* Add feature importance and model interpretability
-* Build a deployment interface (Streamlit / Web App)
-
----
-
-## 🤝 Contributing
-
-Feel free to fork this repository and improve the project!
-
----
-
-## 📬 Contact
-
-For feedback or suggestions, feel free to reach out.
 
 ---
